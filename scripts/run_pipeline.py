@@ -56,7 +56,7 @@ def main() -> None:
         RESULTS.mkdir(parents=True, exist_ok=True)
         for name, query in named_queries(analysis.read_text(encoding="utf-8")).items():
             df = con.execute(query).df()
-            df.to_csv(RESULTS / f"{name}.csv", index=False)
+            df.to_csv(RESULTS / f"{name}.csv", index=False, lineterminator="\n")
             print(f"result  {name}: {len(df)} rows")
 
     con.close()
