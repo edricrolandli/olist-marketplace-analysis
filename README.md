@@ -4,7 +4,7 @@ End-to-end analysis of **96,211 delivered orders (15.37M BRL GMV)** from Olist, 
 
 **Tools:** SQL (DuckDB) · Python (pandas, matplotlib) · Google Sheets (pivot tables, SUMIFS, XLOOKUP) · Looker Studio
 
-**Dashboard:** _link coming soon_ ([build spec](dashboard/README.md)) · **Sheets tracker:** [Category Performance Tracker](https://docs.google.com/spreadsheets/d/1ETblAlIo6cHWHTm3Af4upyvgNG_QJxBekgV-kBxC9KE/edit?usp=sharing) (pivot table, SUMIFS, XLOOKUP, reconciliation checks) · **Notebook:** [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb)
+**Dashboard:** [Olist Marketplace Performance 2017-2018](https://datastudio.google.com/reporting/83b1d82e-7728-4a74-8171-1d7667259934) (3 pages: Overview, Categories & Sellers, Delivery & CX; [build spec](dashboard/README.md)) · **Sheets tracker:** [Category Performance Tracker](https://docs.google.com/spreadsheets/d/1ETblAlIo6cHWHTm3Af4upyvgNG_QJxBekgV-kBxC9KE/edit?usp=sharing) (pivot table, SUMIFS, XLOOKUP, reconciliation checks) · **Notebook:** [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb)
 
 ---
 
