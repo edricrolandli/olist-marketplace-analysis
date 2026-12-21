@@ -1,0 +1,4 @@
+segment,sellers,orders,gmv,gmv_share,late_rate,avg_review_score
+established,572,77110,11259845.43,0.7324,0.0616,4.15
+small (<30 orders),2320,16111,3432951.63,0.2233,0.0659,4.19
+at risk (late rate >= 2x platform),53,4328,680322.95,0.0443,0.1696,3.81
