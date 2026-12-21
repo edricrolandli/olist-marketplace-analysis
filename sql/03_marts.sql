@@ -84,3 +84,19 @@ FROM seller_orders so
 JOIN clean_orders o USING (order_id)
 LEFT JOIN clean_reviews r USING (order_id)
 GROUP BY so.seller_id, so.seller_state;
+
+-- Slim order table for the Looker Studio file upload (10 MB limit).
+-- Same rows as mart_orders; the 32-character customer hash is replaced by an
+-- integer key, and only the columns the dashboard uses are kept.
+CREATE OR REPLACE TABLE mart_dashboard_orders AS
+SELECT
+    DENSE_RANK() OVER (ORDER BY customer_unique_id) AS customer_key,
+    customer_state,
+    purchase_date,
+    purchase_month,
+    main_category,
+    ROUND(gmv, 2)        AS gmv,
+    days_vs_estimate,
+    is_late,
+    review_score
+FROM mart_orders;

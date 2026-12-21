@@ -21,7 +21,7 @@ PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "reports" / "results"
 
 BUILD_STEPS = ["01_staging.sql", "02_cleaning.sql", "03_marts.sql"]
-MARTS = ["mart_orders", "mart_category_month", "mart_sellers"]
+MARTS = ["mart_orders", "mart_category_month", "mart_sellers", "mart_dashboard_orders"]
 
 
 def named_queries(text: str) -> dict[str, str]:
