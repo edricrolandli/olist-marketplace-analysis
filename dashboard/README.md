@@ -24,8 +24,19 @@ Three pages, one question each. Every number must match the SQL results in `repo
 
 If `is_late` is imported as text, replace `= true` with `= "true"` and `= false` with `= "false"`.
 
+## Filter bar (report-level, shown on every page)
+Four single-select drop-downs in one row at the top right. They are report-level controls, so a selection stays when the viewer switches pages. Click the selected value again to clear it.
+
+| Control | Field | Values |
+|---|---|---|
+| Region | `CASE` on `customer_state` (North, Northeast, Central-West, Southeast, South) | 5 |
+| State | `customer_state` | 27 |
+| Year | `LEFT_TEXT(purchase_month, 4)` | 2017, 2018 |
+| Month | `LEFT_TEXT(purchase_month, 7)`, sorted ascending | 2017-01 … 2018-08 |
+
+Why single-select and no date-range picker: Customers is `COUNT_DISTINCT`. With a file-upload source, Looker Studio answers a date-range filter (on the calculated `PARSE_DATE` field) or a multi-value filter by counting distinct customers per day or per selected value and adding the counts. A customer who ordered on several days or months is then counted more than once. Tested: all dates with a date-range filter gave 95,323 customers, which equals the sum of daily distinct counts; the true count is 93,104. Single-value filters return the exact count (checked against Python: 2017 → 42,136; Northeast in 2018 → 4,586).
+
 ## Page 1. Overview: is the business growing?
-- Controls (top row): date range on `purchase_date`, drop-down on `customer_state`.
 - Scorecards: GMV, Orders, AOV, Customers, Avg review.
 - Time series: GMV by `purchase_month` (bars).
 - Time series: AOV by `purchase_month` (line), to show it stays flat while GMV grows.
@@ -46,6 +57,7 @@ If `is_late` is imported as text, replace `= true` with `= "true"` and `= false`
 - **Expected:** late rate 6.8%; low rating share 9.2% on time vs 62.4% late; Mar 2018 late rate 19.0%.
 
 ## Style
+- Theme font Roboto; KPI values navy `#0f2742`; page subtitles 14 px.
 - One accent colour (blue `#257de0`) for normal values and orange (`#f47230`) only for the problem being highlighted (late orders, at-risk sellers).
 - Chart titles state the finding, as in the README.
 - Each page has a one-line note at the bottom with the metric definitions link: `docs/metric_definitions.md`.

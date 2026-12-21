@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Olist Marketplace 2017-2018: One-page insight summary</title>
+<style>
+  @page { size: A4; margin: 12mm 14mm; }
+  :root { --navy: #0f2742; --blue: #257de0; --orange: #f47230; --ink: #1f2933; --muted: #5b6672; --line: #dde3ea; --tint: #eaf2fc; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.38; }
+  h1 { font-size: 15.5pt; line-height: 1.2; color: var(--navy); margin: 0 0 3px; }
+  .byline { color: var(--muted); font-size: 8.6pt; margin-bottom: 8px; }
+  .byline a { color: var(--blue); text-decoration: none; }
+  h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: .06em; color: var(--navy); margin: 10px 0 5px; padding-bottom: 3px; border-bottom: 1.5px solid var(--navy); }
+  p { margin: 0 0 5px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 6px 0 2px; }
+  .kpi { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+  .kpi .v { font-size: 13pt; font-weight: 700; color: var(--navy); }
+  .kpi .l { font-size: 7.8pt; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: start; }
+  ol.findings { margin: 0; padding-left: 16px; }
+  ol.findings li { margin-bottom: 6px; }
+  ol.findings b { color: var(--navy); }
+  figure { margin: 0; }
+  figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+  figcaption { font-size: 7.8pt; color: var(--muted); margin-top: 2px; }
+  .impact { background: var(--tint); border-left: 3px solid var(--blue); border-radius: 4px; padding: 6px 9px; margin-top: 8px; }
+  .impact .big { font-size: 12.5pt; font-weight: 700; color: var(--orange); }
+  table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+  th, td { text-align: left; padding: 3px 5px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 8pt; }
+  .method { font-size: 8.4pt; color: var(--muted); }
+  .method b { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<h1>Olist marketplace, 2017–2018: growth came from volume, and late deliveries are the biggest threat to customer experience</h1>
+<div class="byline">Edric Roland Li · Data analytics portfolio project · December 2026 ·
+  <a href="https://datastudio.google.com/reporting/83b1d82e-7728-4a74-8171-1d7667259934">Interactive dashboard</a> ·
+  <a href="https://github.com/edricrolandli/olist-marketplace-analysis">GitHub repo (SQL, notebook, data tests)</a></div>
+
+<p><b>Question.</b> A Brazilian marketplace doubled its sales. Where did the growth come from, which categories and sellers drive it, and what is putting customer satisfaction at risk?
+<b>Scope:</b> 96,211 delivered orders, January 2017 – August 2018 (public Olist dataset, Kaggle).</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">R$ 15.37M</div><div class="l">GMV (item price + freight)</div></div>
+  <div class="kpi"><div class="v">96,211</div><div class="l">Delivered orders</div></div>
+  <div class="kpi"><div class="v">R$ 159.79</div><div class="l">Average order value</div></div>
+  <div class="kpi"><div class="v">6.8%</div><div class="l">Orders delivered late</div></div>
+  <div class="kpi"><div class="v">4.16 ★</div><div class="l">Average review score</div></div>
+</div>
+
+<h2>Key findings</h2>
+<div class="grid">
+  <ol class="findings">
+    <li><b>Growth came from more orders, not bigger baskets.</b> Jan–Aug 2018 GMV was +143.4% year on year and orders +139.9%, while AOV rose only +1.4% (R$ 157.87 → 160.12). Just 3.0% of customers ordered more than once.</li>
+    <li><b>Late delivery is the strongest driver of bad reviews.</b> 62.4% of late orders got a 1–2 star review vs 9.2% of on-time orders (z = 122.8, p &lt; 0.001). Even 1–3 days late lifts it to 32.1%; 8–14 days late reaches 80.2%.</li>
+    <li><b>Lateness clusters in peak months and distant states.</b> The late rate hit 12.4% in Nov 2017 and 19.0% in Mar 2018. Among states with 1,000+ orders, CE (13.8%), BA (12.2%) and RJ (12.1%) are late 2.7–3× as often as SP (4.5%).</li>
+    <li><b>GMV depends on few sellers, and some of them hurt the experience.</b> 132 sellers (4.5%) generate 50% of GMV. 53 established sellers (30+ orders) are late 17.0% of the time with a 3.81 average review, yet still hold 4.4% of GMV.</li>
+    <li><b>Category mix is shifting.</b> Watches &amp; gifts (+2.81 pp) and health &amp; beauty (+2.33 pp) gained the most GMV share year on year; cool stuff (−3.74 pp) lost the most.</li>
+  </ol>
+  <div>
+    <figure>
+      <img src="figures/fig4_low_rating_by_days_late.png" alt="Share of 1-2 star reviews by days late: 9% on time, 32% at 1-3 days, 68% at 4-7 days, 80% at 8-14 days, 78% at 15+ days">
+      <figcaption>Share of reviewed orders rated 1–2 stars, by days late (n = 95,560).</figcaption>
+    </figure>
+    <div class="impact">
+      <div><span class="big">≈3,391</span> extra 1–2 star reviews</div>
+      Late orders are only 6.7% of reviewed orders, but at the on-time rate they would have produced about 3,391 fewer low ratings: <b>27.7% of all 1–2 star reviews</b>.
+    </div>
+  </div>
+</div>
+
+<h2>Recommendations</h2>
+<table>
+  <tr><th style="width:34%">Action</th><th style="width:40%">Why (evidence)</th><th>How to measure</th></tr>
+  <tr><td><b>Protect delivery promises before peak season</b>: add carrier capacity or widen estimated dates for RJ and the Northeast in Nov–Mar</td><td>Late rate peaks in Nov and Feb–Mar; even 1–3 days late triples low ratings</td><td>Late rate and 1–2 star share by state and month</td></tr>
+  <tr><td><b>Put the 53 at-risk sellers on a delivery scorecard</b> with an SLA target and coaching before any removal</td><td>17.0% late vs 6.2% for other established sellers; 4.4% of GMV at stake</td><td>Seller late rate vs SLA each month</td></tr>
+  <tr><td><b>Manage the top ~130 sellers as key accounts</b></td><td>They carry half of GMV, so losing a few is a material risk</td><td>GMV share and churn of top sellers</td></tr>
+  <tr><td><b>Test retention levers</b> such as a second-order voucher or bundles</td><td>Repeat rate (3.0%) and AOV growth (+1.4%) are the weakest parts of growth</td><td>Repeat rate within 180 days, AOV (A/B test)</td></tr>
+</table>
+
+<h2>Method and caveats</h2>
+<p class="method"><b>Pipeline:</b> SQL in DuckDB (staging → cleaning → marts) with 6 data tests, including GMV reconciling across order, item, category and seller tables. Metrics were defined before the analysis; differences were tested with two-proportion z-tests. Results feed a Google Sheets tracker and a 3-page Looker Studio dashboard.
+<b>Caveats:</b> observational data, so the review effect is strong association, not proven cause (late orders may differ in distance or product size). Only delivered orders are included, so late rates in the final months are likely understated. Values are 2017–2018 BRL, not inflation-adjusted.</p>
+
+</body>
+</html>
