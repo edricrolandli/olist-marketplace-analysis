@@ -34,7 +34,7 @@ Low rating share by days late, late rate by month, and late rate by state (state
 Check values: late rate 6.8% · low rating share 12.8% overall, 9.2% on time vs 80.2% at 8–14 days late · March 2018 late rate 19.0%.
 
 ## Filters
-Region, State, Year and Month apply to every page, and a selection stays when the viewer switches pages. Click the selected value again to clear it.
+Region, State, Year and Month apply to every page, and a selection stays when the viewer switches pages. Click the selected value again to clear one filter, or **Reset** to clear them all.
 
 Each filter takes one value, and there is no date-range picker. Both choices keep the Customers count correct: with a date range or several values selected, the tool counts distinct customers per day or per value and adds the counts, so repeat customers are counted more than once.
 
