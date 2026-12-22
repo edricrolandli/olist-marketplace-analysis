@@ -1,6 +1,7 @@
 -- 03_marts.sql
--- Analysis-ready tables. These are exported to data/processed/ and feed
--- Google Sheets and Looker Studio, so every tool reads the same numbers.
+-- Analysis-ready tables. The category, seller and dashboard marts are
+-- exported to data/processed/ for Google Sheets and Looker Studio, so every tool
+-- reads the same numbers.
 
 -- One row per completed order.
 CREATE OR REPLACE TABLE mart_orders AS

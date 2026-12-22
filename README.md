@@ -2,9 +2,9 @@
 
 End-to-end analysis of **96,211 delivered orders (15.37M BRL GMV)** from Olist, a Brazilian online marketplace, written as if for a marketplace category-strategy team.
 
-**Tools:** SQL (DuckDB) · Python (pandas, matplotlib) · Google Sheets (pivot tables, SUMIFS, XLOOKUP) · Looker Studio
+**Tools:** SQL (DuckDB) · Python (pandas, matplotlib) · Google Sheets (pivot tables, SUMIFS, XLOOKUP) · Looker Studio (now Data Studio)
 
-**Dashboard:** [Olist Marketplace Performance 2017-2018](https://datastudio.google.com/reporting/83b1d82e-7728-4a74-8171-1d7667259934) (3 pages: Overview, Categories & Sellers, Delivery & CX; [build spec](dashboard/README.md)) · **Sheets tracker:** [Category Performance Tracker](https://docs.google.com/spreadsheets/d/1ETblAlIo6cHWHTm3Af4upyvgNG_QJxBekgV-kBxC9KE/edit?usp=sharing) (pivot table, SUMIFS, XLOOKUP, reconciliation checks) · **Notebook:** [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) · **One-page summary:** [PDF](reports/one_page_summary.pdf)
+**Dashboard:** [Olist Marketplace Performance 2017-2018](https://datastudio.google.com/reporting/83b1d82e-7728-4a74-8171-1d7667259934) (3 pages: Overview, Categories & Sellers, Delivery & CX; [how it is built](dashboard/README.md)) · **Sheets tracker:** [Category Performance Tracker](https://docs.google.com/spreadsheets/d/1ETblAlIo6cHWHTm3Af4upyvgNG_QJxBekgV-kBxC9KE/edit?usp=sharing) (pivot table, SUMIFS, XLOOKUP, reconciliation checks) · **Notebook:** [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) · **One-page summary:** [PDF](reports/one_page_summary.pdf)
 
 ---
 
@@ -90,7 +90,8 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/analysis.ipynb
 sql/            staging, cleaning, marts, analysis queries and data tests
 scripts/        raw-data profiling and the pipeline runner
 notebooks/      significance tests and charts
-docs/           project plan, metric definitions, cleaning log
+dashboard/      data model, metrics and filter design of the dashboard
+docs/           metric definitions, cleaning log
 data/processed/ marts used by Google Sheets and Looker Studio
-reports/        figures, query results, data-quality profile
+reports/        one-page summary, figures, query results, data-quality profile
 ```

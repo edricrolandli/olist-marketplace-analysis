@@ -5,7 +5,7 @@ Run from the project root:  python scripts/run_pipeline.py
 Steps
 1. Run sql/01_staging.sql, 02_cleaning.sql, 03_marts.sql into data/olist.duckdb
 2. Run sql/checks.sql and stop if any data test fails
-3. Export the marts to data/processed/ (inputs for Google Sheets and Looker Studio)
+3. Export the reporting marts to data/processed/ (inputs for Google Sheets and Looker Studio)
 4. Run every named query in sql/04_analysis.sql and save each result to reports/results/
 """
 from pathlib import Path
@@ -21,7 +21,7 @@ PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "reports" / "results"
 
 BUILD_STEPS = ["01_staging.sql", "02_cleaning.sql", "03_marts.sql"]
-MARTS = ["mart_orders", "mart_category_month", "mart_sellers", "mart_dashboard_orders"]
+EXPORTS = ["mart_category_month", "mart_sellers", "mart_dashboard_orders"]
 
 
 def named_queries(text: str) -> dict[str, str]:
@@ -46,7 +46,7 @@ def main() -> None:
         sys.exit(f"{len(failed)} data test(s) failed")
 
     PROCESSED.mkdir(parents=True, exist_ok=True)
-    for mart in MARTS:
+    for mart in EXPORTS:
         out = PROCESSED / f"{mart}.csv"
         con.execute(f"COPY (SELECT * FROM {mart} ORDER BY ALL) TO '{out.as_posix()}' (HEADER)")
         print(f"export  {out.relative_to(ROOT)}")
