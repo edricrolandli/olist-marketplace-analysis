@@ -18,13 +18,13 @@
 | Late rate | Late orders / orders with a delivery date |
 | Avg review | Average of `review_score` |
 | Low rating share | Reviews of 1 or 2 stars / all reviews |
-| Jan–Aug YoY | Jan–Aug 2018 vs Jan–Aug 2017, the months both years have in full. Percent change, or point change for average review |
+| vs Jan–Aug 2017 | Jan–Aug 2018 against Jan–Aug 2017, the months both years have in full. Percent change, or point change for average review |
 
 Full definitions: [`docs/metric_definitions.md`](../docs/metric_definitions.md).
 
 ## Pages
 **1. Overview: is the business growing?**
-GMV, orders, AOV, customers and average review, each with its Jan–Aug YoY change and a monthly trend line, then monthly GMV and GMV by state (top 10).
+GMV, orders, AOV, customers and average review, each with its change vs Jan–Aug 2017 and a monthly trend line, then monthly GMV and GMV by state (top 10).
 Check values: GMV R$ 15.37M (+143.4%) · 96,211 orders (+139.9%) · AOV R$ 159.79 (+1.4%) · 93,104 customers (+141.1%) · review 4.16 (−0.09).
 
 **2. Categories & Sellers: where does GMV come from?**
@@ -35,7 +35,7 @@ Low rating share by days late, late rate by month, and late rate by state (state
 Check values: late rate 6.8% · low rating share 12.8% overall, 9.2% on time vs 80.2% at 8–14 days late · March 2018 late rate 19.0%.
 
 ## Filters
-Region, State, Year and Month apply to every page, and a selection stays when the viewer switches pages. Click the selected value again to clear one filter, or **Reset** to clear them all. Cards and charts follow the filters. Chart titles and takeaways are written for the full data and do not change. The YoY figures need both years, so they show "-" when one year is selected.
+Region, State, Year and Month apply to every page, and a selection stays when the viewer switches pages. Click the selected value again to clear one filter, or **Reset** to clear them all. Cards and charts follow the filters, except the seller data on page 2. The change vs Jan–Aug 2017 needs both years, so it shows "-" when one year is selected.
 
 Each filter takes one value, and there is no date-range picker. Both choices keep the Customers count correct: with a date range or several values selected, the tool counts distinct customers per day or per value and adds the counts, so repeat customers are counted more than once.
 
@@ -46,13 +46,11 @@ Each filter takes one value, and there is no date-range picker. Both choices kee
 | Year = 2017 | 42,136 | 42,136 |
 | Year = 2018, Region = Northeast | 4,586 | 4,586 |
 
-## Visual storytelling
-Each chart title states the finding, and color points to the part that proves it. Everything else is grey.
+## Visual design
+Chart titles say what is shown, not what was found, so they stay correct under any filter. The findings are in the [main README](../README.md) and the [one-page summary](../reports/one_page_summary.pdf).
 
 | Color | Meaning | Example |
 |---|---|---|
-| Grey | Context | Months before November 2017, states with a normal late rate |
-| Blue | The main finding | SP, RJ and MG on the GMV by state chart |
-| Orange | A problem to act on | Months with a late rate of 12% or more, at-risk sellers |
-
-The takeaways box on each page opens with one highlighted message, followed by the evidence and where to act.
+| Blue | Main values | GMV by state, 2018 on the monthly GMV chart |
+| Grey | Comparison or normal range | 2017 on the monthly GMV chart, late rates below 12% |
+| Orange | A problem to act on | Late rates of 12% or more, late orders, at-risk sellers |
