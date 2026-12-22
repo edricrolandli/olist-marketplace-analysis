@@ -28,7 +28,7 @@ GMV, orders, AOV, customers and average review, each with its change vs Jan–Au
 Check values: GMV R$ 15.37M (+143.4%) · 96,211 orders (+139.9%) · AOV R$ 159.79 (+1.4%) · 93,104 customers (+141.1%) · review 4.16 (−0.09).
 
 **2. Categories & Sellers: where does GMV come from?**
-Top 15 categories by GMV, and the 53 at-risk sellers: 30 or more orders and a late rate of at least 2x the platform average (13.6%+), sorted by GMV. The seller section always covers the full period and all states, because the seller table has one row per seller.
+Top 15 categories by GMV, and the 53 at-risk sellers: 30 or more orders and a late rate of at least 2x the platform average (13.6%+), sorted by GMV. The seller section always covers the full period and all states, because the seller table has one row per seller, so its cards and table are labelled "all time".
 
 **3. Delivery & CX: what disappoints customers?**
 Low rating share by days late, late rate by month, and late rate by state (states with 1,000+ orders).
@@ -51,6 +51,6 @@ Chart titles say what is shown, not what was found, so they stay correct under a
 
 | Color | Meaning | Example |
 |---|---|---|
-| Blue | Main values | GMV by state, 2018 on the monthly GMV chart |
-| Grey | Comparison or normal range | 2017 on the monthly GMV chart, late rates below 12% |
+| Blue | The value to look at first | Top state and top category (moves with the filters), 2018 on the monthly GMV chart |
+| Grey | Everything it is compared with | Other states and categories, 2017 on the monthly GMV chart, late rates below 12% |
 | Orange | A problem to act on | Late rates of 12% or more, late orders, at-risk sellers |
