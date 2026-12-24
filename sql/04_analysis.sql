@@ -185,6 +185,23 @@ WHERE days_vs_estimate IS NOT NULL AND review_score IS NOT NULL
 GROUP BY 1
 ORDER BY 1;
 
+-- Q4. Was the review answered before or after the order arrived?
+-- Uses the answer time, because review_created_at can be earlier than the customer's answer.
+-- name: q4_review_by_answer_time
+SELECT
+    CASE WHEN o.is_late THEN 'late' ELSE 'on time' END      AS delivery,
+    CASE WHEN s.review_answered_at < o.delivered_at
+         THEN 'before arrival' ELSE 'after arrival' END     AS review_answered,
+    COUNT(*)                                                AS orders_with_review,
+    ROUND(AVG(r.review_score), 2)                           AS avg_review_score,
+    ROUND(AVG((r.review_score <= 2)::INT), 4)               AS low_rating_share
+FROM clean_orders o
+JOIN clean_reviews r USING (order_id)
+JOIN stg_reviews s ON s.order_id = r.order_id AND s.review_id = r.review_id
+WHERE o.is_late IS NOT NULL
+GROUP BY 1, 2
+ORDER BY 1, 2;
+
 -- Q4. Does a late first order reduce repeat purchase?
 -- Customers whose first order was placed by 2018-03-04 have at least 180 days of
 -- follow-up before the window ends (2018-08-31), so every customer gets the same chance.

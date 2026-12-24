@@ -1,0 +1,5 @@
+delivery,review_answered,orders_with_review,avg_review_score,low_rating_share
+late,after arrival,1907,3.72,0.1945
+late,before arrival,4471,1.65,0.8074
+on time,after arrival,89005,4.29,0.0923
+on time,before arrival,177,3.97,0.1695
