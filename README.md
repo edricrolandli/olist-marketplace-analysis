@@ -58,7 +58,7 @@ raw CSV ─► sql/01_staging.sql ─► sql/02_cleaning.sql ─► sql/03_marts
 
 **4. 53 established sellers are late twice as often as the platform.** Among sellers with ≥30 orders, 53 have a late rate at least 2× the platform average: **17.0% late vs 6.2%** for other established sellers, average review **3.81 vs 4.15**. They hold 4.4% of GMV (680K BRL). [Seller list](reports/results/q3_at_risk_sellers.csv)
 
-**5. Late delivery is the strongest driver of bad reviews.** **62.4%** of late orders got a 1–2 star review vs **9.2%** of on-time orders (z = 122.8, p < 0.001). Even 1–3 days late raises it to 32.1%. A late first order was followed by a lower 180-day repeat rate (2.67% vs 3.16%), but that gap is **not statistically significant** (p = 0.09).
+**5. Late orders get far more bad reviews, mostly from customers who are still waiting.** **62.4%** of late orders got a 1–2 star review vs **9.2%** of on-time orders (z = 122.8, p < 0.001). Even among orders 1–3 days late it is 32.1%. Timing matters: 70% of the late-order reviews (4,471 of 6,378) were answered **before the order arrived**, and 80.7% of those were 1–2 stars. Among late orders reviewed after arrival, it was 19.5%. A late first order was followed by a lower 180-day repeat rate (2.67% vs 3.16%), but that gap is **not statistically significant** (p = 0.09).
 ![Low ratings by days late](reports/figures/fig4_low_rating_by_days_late.png)
 
 **6. Lateness clusters in peak months and in distant states.** The late rate jumped to 12.4% in Nov 2017 (Black Friday month), then 14.1% in Feb 2018 and 19.0% in Mar 2018, when the average review fell to 3.81. By state, CE (13.8%), BA (12.2%) and RJ (12.1%) receive late orders 2.7–3× as often as SP (4.5%). RJ alone has 12,310 orders.
@@ -74,7 +74,8 @@ raw CSV ─► sql/01_staging.sql ─► sql/02_cleaning.sql ─► sql/03_marts
 
 ## 6. Limitations
 - Only delivered orders are analysed, so late rates for the last months are likely **understated** (orders still in transit are excluded).
-- Observational data: late orders may differ in distance or product size, so the review effect is strong evidence but not proof of cause.
+- Observational data: late orders may differ in distance or product size, so the link with reviews is strong evidence but not proof of cause.
+- Reviews answered before and after arrival come from different customers and different delays, so the 19.5% is not the "true" effect of a late delivery.
 - Values are 2017–2018 BRL, not converted or inflation-adjusted.
 
 ## 7. How to run
